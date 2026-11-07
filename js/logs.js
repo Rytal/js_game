@@ -1,4 +1,6 @@
-const logs = [
+import { random } from './utils.js';
+
+export const logs = [
     '[ПЕРСОНАЖ №1] вспомнил что-то важное, но неожиданно [ПЕРСОНАЖ №2], не помня себя от испуга, ударил в предплечье врага.',
     '[ПЕРСОНАЖ №1] поперхнулся, и за это [ПЕРСОНАЖ №2] с испугу приложил прямой удар коленом в лоб врага.',
     '[ПЕРСОНАЖ №1] забылся, но в это время наглый [ПЕРСОНАЖ №2], приняв волевое решение, неслышно подойдя сзади, ударил.',
@@ -10,3 +12,23 @@ const logs = [
     '[ПЕРСОНАЖ №1] расстроился, как вдруг, неожиданно [ПЕРСОНАЖ №2] случайно влепил стопой в живот соперника.',
     '[ПЕРСОНАЖ №1] пытался что-то сказать, но вдруг, неожиданно [ПЕРСОНАЖ №2] со скуки, разбил бровь сопернику.'
 ];
+
+const $logs = document.getElementById('logs');
+
+export function generateLog({
+  firstPerson: { name: firstName, damageHP, defaultHP },
+  secondPerson: { name: secondName },
+  damage,
+}) {
+  const text = logs[random(logs.length) - 1]
+    .replaceAll('[ПЕРСОНАЖ №1]', firstName)
+    .replaceAll('[ПЕРСОНАЖ №2]', secondName);
+
+  return `${text} -${damage}, [${damageHP}/${defaultHP}]`;
+}
+
+export function addLog(logData) {
+  const $p = document.createElement('p');
+  $p.innerText = generateLog(logData);
+  $logs.insertBefore($p, $logs.children[0]);
+}
