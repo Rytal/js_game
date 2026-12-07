@@ -1,11 +1,28 @@
-export default class Pokemon {
-  constructor({ name, hp = 100, selectors, onDefeat }) {
+class Selectors {
+  constructor(selectors) {
+    this.elHP = document.getElementById(`health-${selectors}`);
+    this.elProgressbarHP = document.getElementById(`progressbar-${selectors}`);
+    this.elName = document.getElementById(`name-${selectors}`);
+    this.elImg = document.querySelector(`.${selectors} .sprite`);
+  }
+}
+
+export default class Pokemon extends Selectors {
+  constructor({ name, hp = 100, img, selectors, onDefeat, attacks = [] }) {
+    super(selectors);
+
     this.name = name;
     this.defaultHP = hp;
     this.damageHP = hp;
-    this.elHP = document.getElementById(`health-${selectors}`);
-    this.elProgressbarHP = document.getElementById(`progressbar-${selectors}`);
     this.onDefeat = onDefeat;
+    this.attacks = attacks;
+
+    this.img = img;
+
+    this.elName.innerText = name;
+    this.elImg.src = img;
+
+    this.renderHP();
   }
 
   renderHP() {

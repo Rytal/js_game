@@ -2,43 +2,68 @@ import Pokemon from './pokemon.js';
 import { addLog } from './logs.js';
 import { createCounter } from './counter.js';
 import { random } from './utils.js';
+import { pokemons } from './pokemons.js';
 
-const [$btn, $btn2] = ['btn-kick', 'btn-kick2'].map(id => document.getElementById(id));
+const $control = document.getElementById('control');
 
 function onDefeat({ name }) {
-  [$btn, $btn2].forEach(button => (button.disabled = true));
-  setTimeout(() => alert(`${name} програв!`), 100);
+  $control.querySelectorAll('button').forEach(button => {
+    button.disabled = true;
+  });
+
+  setTimeout(() => alert(`${name} проиграл!`), 100);
 }
 
-const character = new Pokemon({ name: 'Pikachu', selectors: 'character', onDefeat });
-const enemy = new Pokemon({ name: 'Charmander', selectors: 'enemy', onDefeat });
+const pikachu = pokemons.find(({ name }) => name === 'Pikachu');
+const charmander = pokemons.find(({ name }) => name === 'Charmander');
 
-const counter = createCounter({ label: 'Thunder Jolt', button: $btn });
-const counter2 = createCounter({ label: 'Flame Tail', button: $btn2 });
+const player1 = new Pokemon({
+  ...pikachu,
+  selectors: 'player1',
+  onDefeat,
+});
 
-function attack({ damageForCharacter, damageForEnemy }) {
-  character.changeHP(damageForCharacter, damage =>
-    addLog({ firstPerson: character, secondPerson: enemy, damage }));
-  enemy.changeHP(damageForEnemy, damage =>
-    addLog({ firstPerson: enemy, secondPerson: character, damage }));
+const player2 = new Pokemon({
+  ...charmander,
+  selectors: 'player2',
+  onDefeat,
+});
+
+function createAttackButtons() {
+  player1.attacks.forEach(attack => {
+    const button = document.createElement('button');
+
+    button.classList.add('button');
+
+    const { name, maxDamage, minDamage, maxCount } = attack;
+
+    const counter = createCounter({
+      label: name,
+      button,
+      limit: maxCount,
+    });
+
+    button.addEventListener('click', () => {
+      const damage = random(maxDamage, minDamage);
+
+      player2.changeHP(damage, damage =>
+        addLog({
+          firstPerson: player1,
+          secondPerson: player2,
+          damage,
+        })
+      );
+
+      counter();
+    });
+
+    $control.appendChild(button);
+  });
 }
-
-$btn.addEventListener('click', () => {
-  console.log('kick');
-  attack({ damageForCharacter: random(20), damageForEnemy: random(20) });
-  counter();
-});
-
-$btn2.addEventListener('click', () => {
-  console.log('kick2');
-  attack({ damageForCharacter: 10, damageForEnemy: 10 });
-  counter2();
-});
 
 function init() {
   console.log('start game!');
-  character.renderHP();
-  enemy.renderHP();
+  createAttackButtons();
 }
 
 init();
