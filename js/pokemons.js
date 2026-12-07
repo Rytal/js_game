@@ -3,7 +3,7 @@ export const pokemons = [
         name: 'Pikachu',
         type: 'electric',
         hp: 274,
-        img: 'http://sify4321.000webhostapp.com/pikachu.png',
+        img: 'https://user-images.githubusercontent.com/63087888/87461299-8582b900-c60e-11ea-82ff-7a27a51859d0.png',
         attacks: [
             {
                 name: "thunder jolt",
@@ -32,7 +32,7 @@ export const pokemons = [
         ]
     },
     {
-        img: 'http://sify4321.000webhostapp.com/charmander.png',
+        img: 'https://static.wikia.nocookie.net/pokemon-advanced/images/5/56/Charmander.png/revision/latest?cb=20170607160526',
         name: 'Charmander',
         type: 'fire',
         hp: 282,

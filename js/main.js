@@ -11,7 +11,7 @@ function onDefeat({ name }) {
     button.disabled = true;
   });
 
-  setTimeout(() => alert(`${name} проиграл!`), 100);
+  setTimeout(() => alert(`${name} програв!`), 100);
 }
 
 const pikachu = pokemons.find(({ name }) => name === 'Pikachu');
